@@ -1,0 +1,37 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:marsit.uz)",
+      "WebFetch(domain:landing.marsit.uz)",
+      "Bash(npm install *)",
+      "Bash(npx next *)",
+      "Bash(echo \"PID: $!\")",
+      "Bash(curl -s http://localhost:3000)",
+      "Bash(where chromium *)",
+      "Bash(where chrome *)",
+      "Bash(where \"google chrome\")",
+      "Read(//c/Program Files/Google/Chrome/Application/**)",
+      "Read(//c/Program Files \\(x86\\)/Google/Chrome/Application/**)",
+      "Bash('/c/Program Files/Google/Chrome/Application/chrome.exe' --headless=new --screenshot=/tmp/minar_home.png --window-size=1440,900 --no-sandbox --disable-gpu http://localhost:3000)",
+      "Bash('/c/Program Files/Google/Chrome/Application/chrome.exe' --headless=new --screenshot=C:/Users/awday/AppData/Local/Temp/minar_home.png --window-size=1440,900 --no-sandbox --disable-gpu http://localhost:3000)",
+      "Read(//c/Users/awday/AppData/Local/Temp/**)",
+      "Bash('/c/Program Files/Google/Chrome/Application/chrome.exe' --headless=new --screenshot=C:/Users/awday/AppData/Local/Temp/minar_full.png --window-size=1440,900 --no-sandbox --disable-gpu --run-all-compositor-stages-before-draw --virtual-time-budget=3000 http://localhost:3000)",
+      "Bash(start *)",
+      "Bash('/c/Program Files/Google/Chrome/Application/chrome.exe' --headless=new --screenshot=C:/Users/awday/AppData/Local/Temp/minar_s1.png --window-size=1440,900 --no-sandbox --disable-gpu --run-all-compositor-stages-before-draw --virtual-time-budget=8000 http://localhost:3000)",
+      "Bash('/c/Program Files/Google/Chrome/Application/chrome.exe' --headless=new --screenshot=C:/Users/awday/AppData/Local/Temp/minar_hero.png --window-size=1440,900 --no-sandbox --disable-gpu --run-all-compositor-stages-before-draw --virtual-time-budget=5000 http://localhost:3000)",
+      "Bash('/c/Program Files/Google/Chrome/Application/chrome.exe' --headless=new --screenshot=C:/Users/awday/AppData/Local/Temp/minar_css.png --window-size=1440,900 --no-sandbox --disable-gpu http://localhost:3000)",
+      "Bash('/c/Program Files/Google/Chrome/Application/chrome.exe' --headless=new --screenshot=C:/Users/awday/AppData/Local/Temp/minar_final.png --window-size=1440,900 --no-sandbox --disable-gpu http://localhost:3000)",
+      "Bash(npx tsc *)",
+      "Bash(python3 \"C:\\\\Users\\\\awday\\\\.claude\\\\plugins\\\\cache\\\\ui-ux-pro-max-skill\\\\ui-ux-pro-max\\\\2.5.0\\\\.claude\\\\skills\\\\ui-ux-pro-max\\\\scripts\\\\search.py\" \"education learning academy professional trust\" --design-system -p \"Minar Academy\" -f markdown)",
+      "Bash(python \"C:\\\\Users\\\\awday\\\\.claude\\\\plugins\\\\cache\\\\ui-ux-pro-max-skill\\\\ui-ux-pro-max\\\\2.5.0\\\\.claude\\\\skills\\\\ui-ux-pro-max\\\\scripts\\\\search.py\" \"education learning academy professional trust\" --design-system -p \"Minar Academy\" -f markdown)",
+      "Bash(python3 *)",
+      "Bash(python *)",
+      "Bash(npm run *)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000)",
+      "Bash(npx --yes chromium-cli screenshot http://localhost:3000 --output /tmp/minar_light.png --width 1440 --height 900)"
+    ]
+  },
+  "enabledPlugins": {
+    "ui-ux-pro-max@ui-ux-pro-max-skill": true
+  }
+}

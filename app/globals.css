@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Design Tokens ─────────────────────────────────────────── */
+:root {
+  --font-inter:   'Inter',   sans-serif;
+  --font-manrope: 'Manrope', sans-serif;
+
+  --bg:        #FFFFFF;
+  --bg-muted:  #F8FAFC;
+  --bg-muted2: #F1F5F9;
+  --fg:        #0F172A;
+  --fg-muted:  #475569;
+  --fg-subtle: #94A3B8;
+  --border:    #E2E8F0;
+  --card:      #FFFFFF;
+}
+
+.dark {
+  --bg:        #0F172A;
+  --bg-muted:  #1E293B;
+  --bg-muted2: #273549;
+  --fg:        #F1F5F9;
+  --fg-muted:  #CBD5E1;
+  --fg-subtle: #64748B;
+  --border:    #2D3F57;
+  --card:      #1E293B;
+}
+
+/* ── Base ─────────────────────────────────────────────────── */
+* { box-sizing: border-box; padding: 0; margin: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-inter), sans-serif;
+  background-color: var(--bg);
+  color: var(--fg);
+  overflow-x: hidden;
+  transition: background-color .25s ease, color .25s ease;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-manrope), sans-serif;
+}
+
+/* ── Custom Scrollbar ─────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg-muted); }
+::-webkit-scrollbar-thumb { background: #1D4ED8; border-radius: 3px; }
+
+/* ── Gradient Text ────────────────────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, #1D4ED8 0%, #0F766E 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.gradient-text-amber {
+  background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Buttons ──────────────────────────────────────────────── */
+.btn-primary {
+  @apply inline-flex items-center justify-center
+         bg-primary-600 text-white font-semibold px-7 py-3.5 rounded-2xl
+         hover:bg-primary-700 active:scale-[.97] transition-all duration-200
+         shadow-md hover:shadow-lg cursor-pointer;
+}
+.btn-accent {
+  @apply inline-flex items-center justify-center
+         bg-accent-500 text-white font-semibold px-7 py-3.5 rounded-2xl
+         hover:bg-accent-600 active:scale-[.97] transition-all duration-200
+         shadow-md hover:shadow-lg cursor-pointer;
+}
+.btn-outline {
+  @apply inline-flex items-center justify-center
+         border-2 border-primary-600 text-primary-600 font-semibold px-7 py-3.5 rounded-2xl
+         hover:bg-primary-600 hover:text-white transition-all duration-200 cursor-pointer;
+}
+
+/* ── Section helpers ──────────────────────────────────────── */
+.section-badge {
+  @apply text-primary-600 font-semibold text-center mb-2 uppercase tracking-widest text-xs;
+}
+.section-title {
+  font-family: var(--font-manrope), sans-serif;
+  @apply text-3xl md:text-4xl font-bold text-center mb-4;
+}
+.section-subtitle {
+  @apply text-base text-center mb-12 max-w-2xl mx-auto;
+  color: var(--fg-muted);
+}
+
+/* ── Hero entrance (CSS-only) ─────────────────────────────── */
+@keyframes heroFadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes heroSlideRight {
+  from { opacity: 0; transform: translateX(60px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.header-enter { animation: heroFadeUp     .50s cubic-bezier(.22,1,.36,1) 0.00s both; }
+.hero-badge   { animation: heroFadeUp     .55s cubic-bezier(.22,1,.36,1) 0.05s both; }
+.hero-title   { animation: heroFadeUp     .60s cubic-bezier(.22,1,.36,1) 0.15s both; }
+.hero-desc    { animation: heroFadeUp     .60s cubic-bezier(.22,1,.36,1) 0.25s both; }
+.hero-badges  { animation: heroFadeUp     .55s cubic-bezier(.22,1,.36,1) 0.35s both; }
+.hero-form    { animation: heroFadeUp     .55s cubic-bezier(.22,1,.36,1) 0.50s both; }
+.hero-stats   { animation: heroFadeUp     .60s cubic-bezier(.22,1,.36,1) 0.65s both; }
+.hero-card    { animation: heroSlideRight .70s cubic-bezier(.22,1,.36,1) 0.30s both; }
+
+/* ── Blob ─────────────────────────────────────────────────── */
+.blob {
+  border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+  animation: blob 8s ease-in-out infinite;
+}
+@keyframes blob {
+  0%,100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+  25%     { border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%; }
+  50%     { border-radius: 50% 50% 30% 70% / 50% 70% 30% 50%; }
+  75%     { border-radius: 30% 70% 70% 30% / 70% 30% 70% 30%; }
+}
+
+/* ── Card hover ───────────────────────────────────────────── */
+.card-hover {
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.card-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(29, 78, 216, .12);
+}
+
+/* ── Dark: card-hover shadow ──────────────────────────────── */
+.dark .card-hover:hover {
+  box-shadow: 0 20px 40px rgba(0, 0, 0, .4);
+}
+
+/* ── Reduced Motion ───────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
