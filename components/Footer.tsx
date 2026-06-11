@@ -1,136 +1,107 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Phone, Mail, MapPin } from 'lucide-react'
+import { Phone, MapPin, Clock } from 'lucide-react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faInstagram, faYoutube, faTelegram } from '@fortawesome/free-brands-svg-icons'
-import { FadeInUp, staggerContainer, fadeUpItem } from './AnimatedSection'
+import { faInstagram, faTelegram } from '@fortawesome/free-brands-svg-icons'
+import { Logo } from './Brand'
 
-const footerLinks = {
-  Kurslar:   ['Dasturlash (Python)', 'Veb dasturlash', 'Grafik dizayn', 'Robototexnika', 'Suniy intellekt', 'Game Development'],
-  Kompaniya: ["Biz haqimizda", "O'qituvchilar", 'Filiallar', 'Sertifikatlar', 'Blog', 'Karyera'],
-  Yordam:    ["Ko'p so'raladigan savollar", "Narxlar", 'Maxfiylik siyosati', 'Foydalanish shartlari', "Bog'lanish"],
-}
-
-const branches = ["Yunusobod", "Chilonzor", "Mirzo Ulug'bek", "Uchtepa", "Sergeli"]
+const navLinks = [
+  { label: 'Afzalliklar', href: '#benefits' },
+  { label: 'Kurslar',     href: '#courses'  },
+  { label: 'Sharhlar',    href: '#reviews'  },
+  { label: 'Bosqichlar',  href: '#how'      },
+  { label: 'FAQ',         href: '#faq'      },
+]
 
 const socials = [
-  { icon: faInstagram, label: 'Instagram', href: '#' },
-  { icon: faYoutube,   label: 'YouTube',   href: '#' },
-  { icon: faTelegram,  label: 'Telegram',  href: '#' },
+  { icon: faTelegram,  label: 'Telegram',  href: 'https://t.me/minaracademy' },
+  { icon: faInstagram, label: 'Instagram', href: 'https://instagram.com/minaracademy' },
 ]
 
 export default function Footer() {
   return (
-    <footer className="bg-slate-950 dark:bg-slate-950 text-white">
-      <div className="max-w-7xl mx-auto px-4 py-10 md:py-16">
-        <motion.div
-          className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 md:gap-10"
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.1 }}
-        >
+    <footer className="bg-navy-950 text-white">
+      <div className="max-w-7xl mx-auto px-4 py-14">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+
           {/* Brand */}
-          <motion.div variants={fadeUpItem} className="col-span-2 md:col-span-3 lg:col-span-2">
-            <div className="flex items-center gap-2.5 mb-4">
-              <div className="w-9 h-9 md:w-10 md:h-10 bg-primary-600 rounded-xl flex items-center justify-center shadow-sm">
-                <span className="text-white font-bold text-base font-display">M</span>
-              </div>
-              <span className="font-bold text-lg md:text-xl text-white font-display">
-                Minar <span className="text-primary-400">Academy</span>
-              </span>
-            </div>
-
-            <p className="text-slate-400 text-xs md:text-sm leading-relaxed mb-5 max-w-xs">
-              9–17 yoshli bolalar uchun professional IT ta'lim markazi.
+          <div className="lg:col-span-1">
+            <Logo light size={40} />
+            <p className="text-white/55 text-sm leading-relaxed mt-5 max-w-xs">
+              Buxorodagi 7–17 yoshli bolalar uchun zamonaviy IT ta&apos;lim markazi.
             </p>
-
-            <div className="space-y-2.5 mb-5">
-              <a href="tel:+998781234567" className="flex items-center gap-2.5 text-xs md:text-sm text-slate-400 hover:text-white transition-colors">
-                <div className="w-8 h-8 bg-white/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                  <Phone size={13} />
-                </div>
-                +998 (78) 123-45-67
-              </a>
-              <a href="mailto:info@minar.uz" className="flex items-center gap-2.5 text-xs md:text-sm text-slate-400 hover:text-white transition-colors">
-                <div className="w-8 h-8 bg-white/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                  <Mail size={13} />
-                </div>
-                info@minar.uz
-              </a>
-              <div className="flex items-center gap-2.5 text-xs md:text-sm text-slate-400">
-                <div className="w-8 h-8 bg-white/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                  <MapPin size={13} />
-                </div>
-                Toshkent, 5 ta filial
-              </div>
-            </div>
-
-            <div className="flex gap-2.5">
+            <div className="flex gap-3 mt-6">
               {socials.map(({ icon, label, href }) => (
                 <motion.a
                   key={label}
                   href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={label}
-                  className="w-9 h-9 md:w-10 md:h-10 bg-white/10 hover:bg-primary-600 rounded-xl flex items-center justify-center transition-colors"
-                  whileHover={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.95 }}
+                  whileHover={{ y: -3 }}
+                  className="w-10 h-10 rounded-xl bg-white/8 hover:bg-accent-500 hover:text-navy-900 flex items-center justify-center transition-colors"
                 >
-                  <FontAwesomeIcon icon={icon} className="w-4 h-4" />
+                  <FontAwesomeIcon icon={icon} className="w-4.5 h-4.5" />
                 </motion.a>
               ))}
             </div>
-          </motion.div>
-
-          {/* Link columns */}
-          {Object.entries(footerLinks).map(([title, links]) => (
-            <motion.div key={title} variants={fadeUpItem}>
-              <h4 className="font-semibold text-white mb-3 md:mb-4 text-xs uppercase tracking-wider font-display">
-                {title}
-              </h4>
-              <ul className="space-y-2">
-                {links.map((link) => (
-                  <li key={link}>
-                    <a href="#" className="text-xs md:text-sm text-slate-400 hover:text-white transition-colors leading-relaxed">
-                      {link}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
-          ))}
-        </motion.div>
-
-        {/* Branches */}
-        <FadeInUp delay={0.1} className="border-t border-white/10 mt-10 pt-8">
-          <h4 className="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-3 font-display">
-            Filiallarimiz
-          </h4>
-          <div className="flex flex-wrap gap-2">
-            {branches.map((b) => (
-              <motion.a
-                key={b}
-                href="#locations"
-                className="text-xs bg-white/5 hover:bg-white/10 border border-white/10 rounded-full px-3 py-1.5 text-slate-400 hover:text-white transition-colors flex items-center gap-1.5"
-                whileHover={{ scale: 1.04 }}
-              >
-                <MapPin size={10} />{b}
-              </motion.a>
-            ))}
           </div>
-        </FadeInUp>
-      </div>
 
-      {/* Bottom bar */}
-      <div className="border-t border-white/10">
-        <div className="max-w-7xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-2">
-          <p className="text-xs text-slate-600">© 2025 Minar Academy. Barcha huquqlar himoyalangan.</p>
-          <div className="flex items-center gap-3 text-xs text-slate-600">
-            <a href="#" className="hover:text-slate-400 transition-colors">Maxfiylik siyosati</a>
-            <span>·</span>
-            <a href="#" className="hover:text-slate-400 transition-colors">Foydalanish shartlari</a>
+          {/* Nav */}
+          <div>
+            <h4 className="font-bold text-white mb-4 font-display">Bo&apos;limlar</h4>
+            <ul className="space-y-2.5">
+              {navLinks.map((l) => (
+                <li key={l.href}>
+                  <a href={l.href} className="text-white/55 hover:text-white text-sm transition-colors">
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
+
+          {/* Contact */}
+          <div>
+            <h4 className="font-bold text-white mb-4 font-display">Bog&apos;lanish</h4>
+            <ul className="space-y-3">
+              <li className="flex items-start gap-3 text-sm text-white/55">
+                <MapPin size={16} className="text-accent-400 mt-0.5 flex-shrink-0" />
+                Buxoro shahri, Mustaqillik ko&apos;chasi, 12-uy
+              </li>
+              <li>
+                <a href="tel:+998901234567" className="flex items-center gap-3 text-sm text-white/55 hover:text-white transition-colors">
+                  <Phone size={16} className="text-accent-400 flex-shrink-0" />
+                  +998 90 123-45-67
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          {/* Hours */}
+          <div>
+            <h4 className="font-bold text-white mb-4 font-display">Ish vaqti</h4>
+            <ul className="space-y-3">
+              <li className="flex items-start gap-3 text-sm text-white/55">
+                <Clock size={16} className="text-accent-400 mt-0.5 flex-shrink-0" />
+                <span>
+                  Dushanba–Shanba: 9:00 – 19:00<br />
+                  Yakshanba: 10:00 – 15:00
+                </span>
+              </li>
+            </ul>
+            <a href="#lead" className="btn-accent !px-5 !py-3 text-sm mt-5">
+              Bepul yozilish
+            </a>
+          </div>
+        </div>
+
+        <div className="border-t border-white/10 mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <p className="text-white/45 text-xs">
+            © {new Date().getFullYear()} Minar Academy. Barcha huquqlar himoyalangan.
+          </p>
+          <p className="text-white/45 text-xs">Buxoro, O&apos;zbekiston</p>
         </div>
       </div>
     </footer>

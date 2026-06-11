@@ -1,15 +1,13 @@
-import Header         from '@/components/Header'
-import Hero           from '@/components/Hero'
-import Courses        from '@/components/Courses'
-import Platform       from '@/components/Platform'
-import WhyUs          from '@/components/WhyUs'
-import Teachers       from '@/components/Teachers'
-import Locations      from '@/components/Locations'
-import Testimonials   from '@/components/Testimonials'
-import Pricing        from '@/components/Pricing'
-import FAQ            from '@/components/FAQ'
-import ContactForm    from '@/components/ContactForm'
-import Footer         from '@/components/Footer'
+import Header          from '@/components/Header'
+import Hero            from '@/components/Hero'
+import Benefits        from '@/components/Benefits'
+import Courses         from '@/components/Courses'
+import Testimonials    from '@/components/Testimonials'
+import Offer           from '@/components/Offer'
+import HowItWorks      from '@/components/HowItWorks'
+import FAQ             from '@/components/FAQ'
+import ContactForm     from '@/components/ContactForm'
+import Footer          from '@/components/Footer'
 import StickyMobileCTA from '@/components/StickyMobileCTA'
 
 export default function Home() {
@@ -17,13 +15,11 @@ export default function Home() {
     <main>
       <Header />
       <Hero />
+      <Benefits />
       <Courses />
-      <Platform />
-      <WhyUs />
-      <Teachers />
-      <Locations />
       <Testimonials />
-      <Pricing />
+      <Offer />
+      <HowItWorks />
       <FAQ />
       <ContactForm />
       <Footer />

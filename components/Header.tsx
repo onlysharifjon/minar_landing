@@ -4,122 +4,97 @@ import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faBars, faXmark, faPhone } from '@fortawesome/free-solid-svg-icons'
-import { Sun, Moon } from 'lucide-react'
-import { useTheme } from './ThemeProvider'
+import { Logo } from './Brand'
+
+const PHONE_DISPLAY = '+998 90 123-45-67'
+const PHONE_HREF    = 'tel:+998901234567'
 
 const navLinks = [
-  { label: 'Kurslar',        href: '#courses'   },
-  { label: 'Platforma',      href: '#platform'  },
-  { label: 'Nima uchun biz', href: '#why-us'    },
-  { label: "O'qituvchilar",  href: '#teachers'  },
-  { label: 'Filiallar',      href: '#locations' },
-  { label: 'Narxlar',        href: '#pricing'   },
-  { label: 'FAQ',            href: '#faq'        },
+  { label: 'Afzalliklar', href: '#benefits' },
+  { label: 'Kurslar',     href: '#courses'  },
+  { label: 'Sharhlar',    href: '#reviews'  },
+  { label: 'Bosqichlar',  href: '#how'      },
+  { label: 'FAQ',         href: '#faq'      },
 ]
 
 export default function Header() {
   const [open, setOpen]         = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const { theme, toggle }       = useTheme()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20)
-    window.addEventListener('scroll', onScroll)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
   return (
     <header
-      className={`header-enter fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'bg-white dark:bg-slate-900 shadow-md py-3'
-          : 'bg-white/90 dark:bg-slate-900/90 backdrop-blur-md py-4'
+          ? 'bg-white/95 backdrop-blur-md shadow-[0_4px_24px_rgba(10,14,26,.07)] py-3'
+          : 'bg-transparent py-4'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 flex items-center justify-between">
 
         {/* Logo */}
-        <motion.a
-          href="#"
-          className="flex items-center gap-2.5 select-none"
-          whileHover={{ scale: 1.03 }}
-          transition={{ type: 'spring', stiffness: 400 }}
-        >
-          <div className="w-9 h-9 bg-primary-600 rounded-xl flex items-center justify-center shadow-sm">
-            <span className="text-white font-bold text-base font-display">M</span>
-          </div>
-          <span className="font-bold text-xl text-slate-900 dark:text-white font-display">
-            Minar <span className="text-primary-600">Academy</span>
-          </span>
-        </motion.a>
+        <a href="#top" aria-label="Minar Academy">
+          <Logo light={!scrolled} />
+        </a>
 
         {/* Desktop nav */}
-        <nav className="hidden lg:flex items-center gap-5">
-          {navLinks.map((link, i) => (
-            <motion.a
+        <nav className="hidden lg:flex items-center gap-7">
+          {navLinks.map((link) => (
+            <a
               key={link.href}
               href={link.href}
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 + i * 0.05, duration: 0.4 }}
-              className="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors relative group"
+              className={`text-sm font-medium transition-colors relative group ${
+                scrolled ? 'text-navy-700 hover:text-primary-600' : 'text-white/85 hover:text-white'
+              }`}
             >
               {link.label}
-              <span className="absolute -bottom-0.5 left-0 w-0 h-0.5 bg-primary-600 group-hover:w-full transition-all duration-300 rounded-full" />
-            </motion.a>
+              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent-500 group-hover:w-full transition-all duration-300 rounded-full" />
+            </a>
           ))}
         </nav>
 
-        {/* Right side */}
-        <motion.div
-          className="hidden md:flex items-center gap-3"
-          initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 0.4, duration: 0.5 }}
-        >
+        {/* Right side (desktop) */}
+        <div className="hidden md:flex items-center gap-4">
           <a
-            href="tel:+998781234567"
-            className="flex items-center gap-1.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
+            href={PHONE_HREF}
+            className={`flex items-center gap-2 text-sm font-semibold transition-colors ${
+              scrolled ? 'text-navy-800 hover:text-primary-600' : 'text-white hover:text-accent-300'
+            }`}
           >
-            <FontAwesomeIcon icon={faPhone} className="w-3 h-3" />
-            +998 (78) 123-45-67
+            <FontAwesomeIcon icon={faPhone} className="w-3.5 h-3.5" />
+            {PHONE_DISPLAY}
           </a>
 
-          {/* Dark mode toggle */}
-          <button
-            onClick={toggle}
-            aria-label={theme === 'dark' ? "Yorug' rejimga o'tish" : "Qorong'i rejimga o'tish"}
-            className="w-9 h-9 rounded-xl flex items-center justify-center bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-primary-50 dark:hover:bg-slate-700 transition-colors"
-          >
-            {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
-          </button>
-
           <motion.a
-            href="#contact"
-            className="btn-primary text-sm !px-5 !py-2.5"
+            href="#lead"
+            className="btn-accent !px-5 !py-2.5 text-sm"
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.97 }}
           >
-            Bepul sinov darsi
+            Yozilish
           </motion.a>
-        </motion.div>
+        </div>
 
         {/* Mobile right */}
         <div className="lg:hidden flex items-center gap-2">
+          <a href="#lead" className="btn-accent !px-4 !py-2 text-sm">
+            Yozilish
+          </a>
           <button
-            onClick={toggle}
-            aria-label="Tema o'zgartirish"
-            className="w-9 h-9 rounded-xl flex items-center justify-center bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"
-          >
-            {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
-          </button>
-          <motion.button
-            className="p-2 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+            className={`p-2 rounded-xl transition ${
+              scrolled ? 'text-navy-800 hover:bg-navy-900/5' : 'text-white hover:bg-white/10'
+            }`}
             onClick={() => setOpen(!open)}
-            whileTap={{ scale: 0.9 }}
+            aria-label="Menyu"
           >
             <FontAwesomeIcon icon={open ? faXmark : faBars} className="w-5 h-5" />
-          </motion.button>
+          </button>
         </div>
       </div>
 
@@ -132,32 +107,34 @@ export default function Header() {
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.3, ease: 'easeInOut' }}
-            className="lg:hidden overflow-hidden bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800"
+            className="lg:hidden overflow-hidden bg-white border-t border-slate-100 shadow-lg"
           >
-            <div className="px-4 py-4 flex flex-col gap-2">
-              {navLinks.map((link, i) => (
-                <motion.a
+            <div className="px-4 py-4 flex flex-col gap-1">
+              {navLinks.map((link) => (
+                <a
                   key={link.href}
                   href={link.href}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.05 }}
-                  className="text-base font-medium text-slate-700 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400 py-2 border-b border-slate-50 dark:border-slate-800"
+                  className="text-base font-medium text-navy-700 hover:text-primary-600 py-3 border-b border-slate-50"
                   onClick={() => setOpen(false)}
                 >
                   {link.label}
-                </motion.a>
+                </a>
               ))}
-              <motion.a
-                href="#contact"
-                className="btn-primary text-center mt-3"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.35 }}
+              <a
+                href={PHONE_HREF}
+                className="flex items-center gap-2 text-base font-semibold text-navy-800 py-3"
                 onClick={() => setOpen(false)}
               >
-                Bepul sinov darsi
-              </motion.a>
+                <FontAwesomeIcon icon={faPhone} className="w-4 h-4 text-primary-600" />
+                {PHONE_DISPLAY}
+              </a>
+              <a
+                href="#lead"
+                className="btn-accent text-center mt-2"
+                onClick={() => setOpen(false)}
+              >
+                Bepul sinov darsiga yozilish
+              </a>
             </div>
           </motion.div>
         )}

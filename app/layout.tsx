@@ -1,24 +1,23 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter, Manrope } from 'next/font/google'
+import { Inter, Space_Grotesk } from 'next/font/google'
 import Script from 'next/script'
 import { config } from '@fortawesome/fontawesome-svg-core'
 import '@fortawesome/fontawesome-svg-core/styles.css'
-import { ThemeProvider } from '@/components/ThemeProvider'
 import './globals.css'
 
 config.autoAddCss = false
 
 const inter = Inter({
-  subsets: ['latin', 'cyrillic'],
+  subsets: ['latin'],
   variable: '--font-inter',
   display: 'swap',
 })
 
-const manrope = Manrope({
-  subsets: ['latin', 'cyrillic'],
-  variable: '--font-manrope',
+const spaceGrotesk = Space_Grotesk({
+  subsets: ['latin'],
+  variable: '--font-space-grotesk',
   display: 'swap',
-  weight: ['400', '500', '600', '700', '800'],
+  weight: ['400', '500', '600', '700'],
 })
 
 const BASE_URL = 'https://minar.uz'
@@ -26,15 +25,15 @@ const BASE_URL = 'https://minar.uz'
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
-    default:  "Minar Academy — Bolalar uchun IT kurslari Toshkentda",
+    default:  "Minar Academy — Buxorodagi bolalar uchun IT markazi",
     template: "%s | Minar Academy",
   },
   description:
-    "9-17 yoshdagi bolalar uchun professional dasturlash, dizayn va robototexnika kurslari. Toshkentda 5 ta filial. Bepul sinov darsi mavjud.",
+    "7–17 yoshdagi bolalar uchun dasturlash, dizayn va robototexnika kurslari. Buxoro markazida. Bepul sinov darsiga yoziling.",
   keywords: [
-    'IT kurslari bolalar', 'dasturlash kursi Toshkent', 'Python kursi bolalar',
-    'veb dasturlash', 'grafik dizayn', 'robototexnika', 'Minar Academy',
-    'bolalar uchun IT', "Toshkent IT maktabi",
+    'IT kurslari bolalar', 'dasturlash kursi Buxoro', 'Python kursi bolalar',
+    'frontend dasturlash', 'grafik dizayn', 'robototexnika', 'Minar Academy',
+    'bolalar uchun IT', "Buxoro IT markazi", 'Scratch kursi',
   ],
   authors:   [{ name: 'Minar Academy', url: BASE_URL }],
   creator:   'Minar Academy',
@@ -45,14 +44,14 @@ export const metadata: Metadata = {
     locale:      'uz_UZ',
     url:         BASE_URL,
     siteName:    'Minar Academy',
-    title:       "Minar Academy — Bolalar uchun IT kurslari",
-    description: "9-17 yoshdagi bolalar uchun dasturlash va dizayn kurslari. Toshkentda 5 ta filial.",
+    title:       "Minar Academy — Buxorodagi bolalar uchun IT markazi",
+    description: "7–17 yoshdagi bolalar uchun dasturlash, dizayn va robototexnika kurslari. Buxoro markazida.",
     images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Minar Academy' }],
   },
   twitter: {
     card:        'summary_large_image',
-    title:       "Minar Academy — Bolalar uchun IT kurslari",
-    description: "9-17 yoshdagi bolalar uchun dasturlash va dizayn kurslari.",
+    title:       "Minar Academy — Buxorodagi bolalar uchun IT markazi",
+    description: "7–17 yoshdagi bolalar uchun dasturlash, dizayn va robototexnika kurslari.",
     images:      ['/opengraph-image'],
   },
   icons: {
@@ -72,18 +71,16 @@ export const viewport: Viewport = {
   width:        'device-width',
   initialScale: 1,
   maximumScale: 5,
-  themeColor:   '#1D4ED8',
+  themeColor:   '#0A0E1A',
 }
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="uz" className={`${inter.variable} ${manrope.variable}`} suppressHydrationWarning>
+    <html lang="uz" className={`${inter.variable} ${spaceGrotesk.variable}`}>
       <body className="antialiased">
-        <ThemeProvider>
-          {children}
-        </ThemeProvider>
+        {children}
 
         {GA_ID && (
           <>
